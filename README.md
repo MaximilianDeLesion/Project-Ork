@@ -65,7 +65,7 @@
 
 `ProjectOrk` не навязывает внешние CLI-инструменты по умолчанию, но легко сочетается с дополнительными скиллами:
 - **[kimi-cli-worker](https://github.com/MaximilianDeLesion/kimi-cli-worker)** — делегирование лёгких и средних карточек в Kimi Code CLI (с лимитом расхода ≤ 15–20% подписки на крупный проект).
-- **`qwen-local-worker`** — делегирование изолированной рутины в локальную модель через OpenCode CLI (`llama.cpp` / `Ollama` / `LM Studio`).
+- **[qwen-local-worker](https://github.com/MaximilianDeLesion/qwen-local-worker)** — делегирование изолированной рутины в локальную модель через OpenCode CLI (`llama.cpp` / `Ollama` / `LM Studio`).
 
 ---
 
