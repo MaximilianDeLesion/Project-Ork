@@ -71,7 +71,12 @@
 
 ## Установка в Antigravity
 
-Клонируйте репозиторий в каталог глобальных скиллов Antigravity:
+**Через [skills.sh](https://skills.sh) (рекомендуется, работает для Antigravity, Claude Code, Cursor, Codex и др.):**
+```bash
+npx skills add MaximilianDeLesion/Project-Ork
+```
+
+Или клонируйте репозиторий напрямую в каталог глобальных скиллов Antigravity:
 
 **Windows (PowerShell):**
 ```powershell
