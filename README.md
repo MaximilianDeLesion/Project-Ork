@@ -1,14 +1,14 @@
-# ProjectOrk — Оркестратор крупных проектов для Antigravity
+# Project-Ork — Оркестратор крупных проектов для Antigravity
 
-**ProjectOrk** — универсальный скилл (skill) для ИИ-агента в Antigravity, который превращает главный чат в **Оркестратора** разработки. Он убирает главные болезни «вайбкодинга» — потерю контекста на длинной дистанции, подгонку тестов под готовый код и конфликты между параллельными агентами.
+**Project-Ork** — универсальный скилл (skill) для ИИ-агента в Antigravity, который превращает главный чат в **Оркестратора** разработки. Он убирает главные болезни «вайбкодинга» — потерю контекста на длинной дистанции, подгонку тестов под готовый код и конфликты между параллельными агентами.
 
 > **Важно:** весь проект, ветки `git worktree` и тесты выполняются **локально на вашем ПК**. На GitHub код попадает только если вы сами попросите сделать `git push`.
 
 ---
 
-## Зачем нужен ProjectOrk
+## Зачем нужен Project-Ork
 
-| Проблема обычного чата с ИИ | Как её решает ProjectOrk |
+| Проблема обычного чата с ИИ | Как её решает Project-Ork |
 |---|---|
 | ИИ начинает кодить по сырому промпту и додумывает требования | Запускается **после** интервью `/grill-me`; спорные детали уточняются до старта |
 | После 30–50 сообщений ИИ забывает, о чём договорились | Все требования и задачи фиксируются на диске в `SPEC.md`, `PLAN.md` и `.agents/board.md` |
@@ -23,7 +23,7 @@
 
 ### Шаг 0. Интервью через `/grill-me` (входное условие)
 Сначала пройдите опрос по вашей идее командой `/grill-me`: там вы вместе с агентом проговариваете сценарии, стек, ограничения и критерии приёмки.  
-Когда картина ясна — **подключаете `ProjectOrk`**. Если опрос не пройден и требований не хватает, оркестратор остановится и предложит сначала пройти `/grill-me`.
+Когда картина ясна — **подключаете `Project-Ork`**. Если опрос не пройден и требований не хватает, оркестратор остановится и предложит сначала пройти `/grill-me`.
 
 ### Фаза 1. Спецификация, План и Доска (Якорь контекста)
 На основе ответов из `/grill-me` Оркестратор создаёт в корне проекта 3–4 файла:
@@ -63,7 +63,7 @@
 
 ## Модульные аддоны (подключаются отдельно при желании)
 
-`ProjectOrk` не навязывает внешние CLI-инструменты по умолчанию, но легко сочетается с дополнительными скиллами:
+`Project-Ork` не навязывает внешние CLI-инструменты по умолчанию, но легко сочетается с дополнительными скиллами:
 - **[kimi-cli-worker](https://github.com/MaximilianDeLesion/kimi-cli-worker)** — делегирование лёгких и средних карточек в Kimi Code CLI (с лимитом расхода ≤ 15–20% подписки на крупный проект).
 - **[qwen-local-worker](https://github.com/MaximilianDeLesion/qwen-local-worker)** — делегирование изолированной рутины в локальную модель через OpenCode CLI (`llama.cpp` / `Ollama` / `LM Studio`).
 
@@ -75,12 +75,12 @@
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/MaximilianDeLesion/ProjectOrk.git "$env:USERPROFILE\.gemini\config\skills\ProjectOrk"
+git clone https://github.com/MaximilianDeLesion/Project-Ork.git "$env:USERPROFILE\.gemini\config\skills\Project-Ork"
 ```
 
 **macOS / Linux:**
 ```bash
-git clone https://github.com/MaximilianDeLesion/ProjectOrk.git ~/.gemini/config/skills/ProjectOrk
+git clone https://github.com/MaximilianDeLesion/Project-Ork.git ~/.gemini/config/skills/Project-Ork
 ```
 
 > Скрипт `scripts/worktree-helper.ps1` написан на PowerShell (для Windows и кроссплатформенного `pwsh`). На macOS/Linux без `pwsh` агент выполняет те же стандартные команды `git worktree` напрямую.
@@ -91,15 +91,15 @@ git clone https://github.com/MaximilianDeLesion/ProjectOrk.git ~/.gemini/config/
 
 1. В новом или существующем git-репозитории сначала пройдите `/grill-me`:
    > `/grill-me Хочу сделать <описание проекта/фичи>`
-2. После окончания опроса активируйте `ProjectOrk`:
-   > `Используй скилл ProjectOrk: зафиксируй SPEC.md, PLAN.md и .agents/board.md по итогам опроса и веди разработку.`
+2. После окончания опроса активируйте `Project-Ork`:
+   > `Используй скилл Project-Ork: зафиксируй SPEC.md, PLAN.md и .agents/board.md по итогам опроса и веди разработку.`
 
 ---
 
 ## Структура репозитория
 
 ```text
-ProjectOrk/
+Project-Ork/
 ├── SKILL.md                        # Главный runbook Оркестратора (5 фаз и запреты)
 ├── README.md                       # Документация для людей
 ├── LICENSE                         # MIT

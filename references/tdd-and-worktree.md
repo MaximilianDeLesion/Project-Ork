@@ -88,7 +88,7 @@
 1. **Один воркер = один изолированный worktree.** В основной ветке (`main` / `master`) параллельные воркеры не правят файлы.
 2. **Создание worktree:**
    ```powershell
-   pwsh -File "$env:USERPROFILE\.gemini\config\skills\ProjectOrk\scripts\worktree-helper.ps1" -Action create -TaskId task-01
+   pwsh -File "$env:USERPROFILE\.gemini\config\skills\Project-Ork\scripts\worktree-helper.ps1" -Action create -TaskId task-01
    ```
    Создаёт папку `..\<repo>-wt\task-01` и ветку `task/task-01`.
 3. **Работа воркера:**
@@ -99,7 +99,7 @@
    - Оркестратор смотрит `git diff` в worktree и сам прогоняет тесты.
    - При полном прохождении вливает ветку и чистит worktree:
      ```powershell
-     pwsh -File "$env:USERPROFILE\.gemini\config\skills\ProjectOrk\scripts\worktree-helper.ps1" -Action merge -TaskId task-01
-     pwsh -File "$env:USERPROFILE\.gemini\config\skills\ProjectOrk\scripts\worktree-helper.ps1" -Action remove -TaskId task-01
+     pwsh -File "$env:USERPROFILE\.gemini\config\skills\Project-Ork\scripts\worktree-helper.ps1" -Action merge -TaskId task-01
+     pwsh -File "$env:USERPROFILE\.gemini\config\skills\Project-Ork\scripts\worktree-helper.ps1" -Action remove -TaskId task-01
      ```
    - После каждого merge Оркестратор прогоняет общий тест-сьют на целевой ветке, чтобы поймать интеграционные регрессии.

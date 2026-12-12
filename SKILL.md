@@ -1,5 +1,5 @@
 ---
-name: ProjectOrk
+name: Project-Ork
 description: >-
   Универсальный оркестратор крупных проектов и сложных фич (TDD + мультиагентная
   оркестрация + git worktree). Запускается уже ПОСЛЕ прохождения опроса через
@@ -10,7 +10,7 @@ description: >-
   ключевые решения.
 ---
 
-# ProjectOrk — Оркестратор крупных проектов (TDD + Multi-Agent Workflow)
+# Project-Ork — Оркестратор крупных проектов (TDD + Multi-Agent Workflow)
 
 Этот скилл превращает текущий чат Antigravity в **главного Оркестратора** крупного проекта.
 Он рассчитан на запуск **после прохождения опроса через `/grill-me`**. Опираясь на собранные ответы, Оркестратор сам фиксирует спецификацию и план, пишет контрактные тесты **до** кода, раздаёт изолированные задачи воркерам, проверяет diff и доводит тесты до зелёного состояния. С пользователем Оркестратор **только советуется и уточняет** спорные или архитектурные моменты.
@@ -76,7 +76,7 @@ description: >-
 Для каждой независимой задачи:
 1. Создай изолированный `git worktree` (или используй `Workspace: "share"` у `invoke_subagent` для субагентов Antigravity):
    ```powershell
-   pwsh -File "$env:USERPROFILE\.gemini\config\skills\ProjectOrk\scripts\worktree-helper.ps1" -Action create -TaskId task-01
+   pwsh -File "$env:USERPROFILE\.gemini\config\skills\Project-Ork\scripts\worktree-helper.ps1" -Action create -TaskId task-01
    ```
 2. Выдай воркеру только: путь к его `worktree` (или изолированную задачу в `invoke_subagent`), ссылку на `SPEC.md`, его блок из `PLAN.md` и требование крутить цикл **изменение → запуск тестов → чтение ошибки → правка** до полного 🟢 прохождения и коммита в ветку `task/<id>`.
 3. Если воркер застрял после 2 попыток — не жги его токены впустую: эскалируй задачу более сильной модели или забери отладку на Оркестратора.
@@ -89,8 +89,8 @@ description: >-
 2. Сам запустить тесты задачи в worktree и убедиться в 🟢 статусе.
 3. Влить ветку и удалить worktree:
    ```powershell
-   pwsh -File "$env:USERPROFILE\.gemini\config\skills\ProjectOrk\scripts\worktree-helper.ps1" -Action merge -TaskId task-01
-   pwsh -File "$env:USERPROFILE\.gemini\config\skills\ProjectOrk\scripts\worktree-helper.ps1" -Action remove -TaskId task-01
+   pwsh -File "$env:USERPROFILE\.gemini\config\skills\Project-Ork\scripts\worktree-helper.ps1" -Action merge -TaskId task-01
+   pwsh -File "$env:USERPROFILE\.gemini\config\skills\Project-Ork\scripts\worktree-helper.ps1" -Action remove -TaskId task-01
    ```
 4. Прогнать интеграционные/общие тесты в основном репозитории и обновить `.agents/board.md` (`MERGED`).
 
